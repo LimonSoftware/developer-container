@@ -41,7 +41,8 @@ DOCKER_EXEC="docker exec \
 
 # When no cmd is specified execute shell via login (su -l) and
 # add SSH_AUTH_SOCK if set.
-user_cmd="su -l $USER_NAME -w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM --pty"
+user_name="$($DOCKER_EXEC $container id -un $USER_UID | tr -d "\r")"
+user_cmd="su -l $user_name -w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM --pty"
 
 # SSH execution via the container
 _dc_exec_ssh() {
