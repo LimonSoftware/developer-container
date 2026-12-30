@@ -37,12 +37,18 @@ DOCKER_EXEC="docker exec \
 	-e SSH_AUTH_SOCK \
 	-e TERM \
 	-it \
+	$container \
 "
 
 # When no cmd is specified execute shell via login (su -l) and
 # add SSH_AUTH_SOCK if set.
-user_name="$($DOCKER_EXEC $container id -un $USER_UID | tr -d "\r")"
-user_cmd="su -l $user_name -w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM --pty"
+user_name="$($DOCKER_EXEC id -un $USER_UID | tr -d "\r")"
+DOCKER_EXEC_USER=" \
+	$DOCKER_EXEC \
+	su -l $user_name \
+	-w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM \
+	--pty \
+"
 
 # SSH execution via the container
 _dc_exec_ssh() {
@@ -50,7 +56,7 @@ _dc_exec_ssh() {
 	#      Developer containers are intended to non-production workflow.
 	ssh_cmd="$1" && shift
 	ssh_args="$@"
-	$DOCKER_EXEC $container $user_cmd -c "$ssh_cmd -o StrictHostKeyChecking=no $ssh_args"
+	$DOCKER_EXEC_USER -c "$ssh_cmd -o StrictHostKeyChecking=no $ssh_args"
 }
 
 dc_exec_scp() {
@@ -67,7 +73,7 @@ dc_exec_ssh() {
 #
 # - {brave-browser, chromium}: Execute in host routing the data-dir and
 # 			       proxy to container.
-# - ssh: Execute user_cmd and append original ssh.
+# - ssh: Execute inside user and append original ssh.
 #
 if [ $# -gt 1 ]; then
 	wkspace_dir="$HOST_WORKSPACE_BASE_DIR/$container"
@@ -91,7 +97,7 @@ if [ $# -gt 1 ]; then
 	acs-ping)
 		acs_ip $@
 		ping_cmd="ping -c 4 -W 5 $ACS_IP"
-		$DOCKER_EXEC $container $user_cmd -c "$ping_cmd"
+		$DOCKER_EXEC_USER -c "$ping_cmd"
 	;;
 	acs-scp|acs-ssh|acs-ssh-proxy)
 		acs_ip $@ && shift && shift
@@ -142,9 +148,9 @@ if [ $# -gt 1 ]; then
 		dc_exec_ssh "$@"
 	;;
 	*)
-		$DOCKER_EXEC $container $@
+		$DOCKER_EXEC $@
 	;;
 	esac
 else
-	$DOCKER_EXEC $container $user_cmd
+	$DOCKER_EXEC_USER
 fi
