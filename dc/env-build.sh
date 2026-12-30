@@ -40,7 +40,10 @@ DOCKER_OS_DEVEL_PKGS=" \
 	vim
 "
 DOCKER_OS_TOOLS_PKGS=" \
+	awscli
 	docker.io \
+	jq \
+	mosquitto-clients \
 	ssh \
 	tinyproxy \
 "

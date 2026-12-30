@@ -1,1 +1,0 @@
-../nop/host-setup.sh
