@@ -44,6 +44,7 @@ export HOST_CONTAINER_USER_CONTEXT
 DOCKER_RUN_ARGS=" \
 	--name $CONTAINER_NAME \
 	--hostname $CONTAINER_NAME \
+	--sysctl net.ipv6.conf.all.disable_ipv6=1 \
 	-d \
 	${DOCKER_RUN_EXTRA_ARGS:-} \
 "
