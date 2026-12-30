@@ -1,5 +1,5 @@
 #
-# Yocto host setup support.
+# Embedded host setup support.
 #
 
 HOST_DEVICE_KVM="${HOST_DEVICE_KVN:-/dev/kvm}"
@@ -18,8 +18,8 @@ if [ ! -c "${HOST_DEVICE_LOOP}" ]; then
 	HOST_DEVICE_LOOP=""
 fi
 
-yocto_host="flavours/yocto/host.sh"
-cp "$yocto_host.in" "$yocto_host"
-sed -i "s|__HOST_DEVICE_KVM__|$HOST_DEVICE_KVM|g" "$yocto_host"
-sed -i "s|__HOST_DEVICE_KVM_GID__|$HOST_DEVICE_KVM_GID|g" "$yocto_host"
-sed -i "s|__HOST_DEVICE_LOOP__|$HOST_DEVICE_LOOP|g" "$yocto_host"
+host_sh="flavours/embedded/host.sh"
+cp "$host_sh.in" "$host_sh"
+sed -i "s|__HOST_DEVICE_KVM__|$HOST_DEVICE_KVM|g" "$host_sh"
+sed -i "s|__HOST_DEVICE_KVM_GID__|$HOST_DEVICE_KVM_GID|g" "$host_sh"
+sed -i "s|__HOST_DEVICE_LOOP__|$HOST_DEVICE_LOOP|g" "$host_sh"

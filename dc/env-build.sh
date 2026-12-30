@@ -17,6 +17,7 @@ source env-common.sh
 export DEBIAN_FRONTEND=noninteractive
 
 ## Docker OS image customizations
+
 DOCKER_OS_DEVEL_PKGS=" \
 	bash-completion \
 	build-essential \
@@ -38,13 +39,12 @@ DOCKER_OS_DEVEL_PKGS=" \
 	strace \
 	sudo \
 	tmux \
-	vim
+	vim \
 "
 DOCKER_OS_TOOLS_PKGS=" \
 	awscli
 	docker.io \
 	jq \
-	mosquitto-clients \
 	ssh \
 	tinyproxy \
 "
