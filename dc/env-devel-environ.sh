@@ -51,6 +51,20 @@ EOF
 				chown $user_name:$user_group $wkspace_dir/$f
 			fi
 		done
+
+
+		for f in .vimrc; do
+			if [ -f "$host_user_home/$f" ] && [ ! -f "$wkspace_dir$f" ]; then
+				ln -s "$host_user_home/$f" "$wkspace_dir/$f"
+			fi
+		done
+
+		for d in .config/opencode .vim; do
+			basedir="$(dirname $wkspace_dir/$d)"
+			[ ! -d "$basedir" ] && mkdir -p $basedir
+			[ -d "$wkspace_dir/$d" ] && continue
+			[ -d "$host_user_home/$d" ] && ln -s "$host_user_home/$d" "$wkspace_dir/$d"
+		done
 	fi
 }
 

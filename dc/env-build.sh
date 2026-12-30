@@ -49,7 +49,8 @@ DOCKER_OS_TOOLS_CMD=" \
 	curl -fsSL https://tailscale.com/install.sh | sh && \
 	sed -i 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/g' /etc/locale.gen && \
 	echo 'LANG=en_US.UTF-8' > /etc/default/locale && \
-	locale-gen en_US.UTF-8 \
+	locale-gen en_US.UTF-8 && \
+	curl -fsSL https://opencode.ai/v2/install | bash && mv /root/.opencode/bin/opencode* /usr/bin \
 "
 # Flavour support
 env_host_load_flavour build
