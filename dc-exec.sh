@@ -30,13 +30,23 @@ fi
 
 source env-host.sh
 
+# Fix: separate the probe from the session, and make TTY conditional
+if [ -t 0 ] && [ -t 1 ]; then
+    TTY_FLAG="-t"
+    SU_PTY_FLAG=""
+else
+    TTY_FLAG="-T"
+    SU_PTY_FLAG="--pty"
+fi
+
+
 # Docker exec base command
 DOCKER_EXEC="docker exec \
 	-e CONTAINER_NAME=$container \
 	-e DISPLAY \
 	-e SSH_AUTH_SOCK \
 	-e TERM \
-	-it \
+	-i $TTY_FLAG \
 	$container \
 "
 # Get Docker user and validate if container is running
@@ -54,7 +64,7 @@ DOCKER_EXEC_USER=" \
 	$DOCKER_EXEC \
 	su -l $DOCKER_EXEC_USER_NAME \
 	-w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM \
-	--pty \
+	$SU_PTY_FLAG \
 "
 
 # SSH execution via the container
