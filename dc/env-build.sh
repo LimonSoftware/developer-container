@@ -22,6 +22,7 @@ DOCKER_OS_DEVEL_PKGS=" \
 	build-essential \
 	ca-certificates \
 	curl \
+	file \
 	gettext \
 	git \
 	git-crypt \

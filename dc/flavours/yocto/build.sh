@@ -8,11 +8,11 @@
 DOCKER_OS_DEVEL_PKGS=" \
 	$DOCKER_OS_DEVEL_PKGS \
 	build-essential \
+	can-utils \
 	chrpath \
 	cpio \
 	debianutils \
 	diffstat \
-	file \
 	gawk \
 	gcc \
 	git \
@@ -27,6 +27,7 @@ DOCKER_OS_DEVEL_PKGS=" \
 	python3-pip \
 	python3-subunit socat \
 	texinfo \
+	usbutils \
 	unzip \
 	wget \
 	xz-utils \
