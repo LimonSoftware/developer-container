@@ -39,13 +39,20 @@ DOCKER_EXEC="docker exec \
 	-it \
 	$container \
 "
+# Get Docker user and validate if container is running
+user_name="$($DOCKER_EXEC id -un $USER_UID 2>/dev/null | tr -d "\r")"
+if [ -z "$user_name" ]; then
+	echo "ERROR: Container $container is not running"
+	echo "Usage: $(basename $0) <container_name> [...]"
+	exit 1
+fi
+DOCKER_EXEC_USER_NAME="$user_name"
 
 # When no cmd is specified execute shell via login (su -l) and
 # add SSH_AUTH_SOCK if set.
-user_name="$($DOCKER_EXEC id -un $USER_UID | tr -d "\r")"
 DOCKER_EXEC_USER=" \
 	$DOCKER_EXEC \
-	su -l $user_name \
+	su -l $DOCKER_EXEC_USER_NAME \
 	-w CONTAINER_NAME,DISPLAY,SSH_AUTH_SOCK,TERM \
 	--pty \
 "
