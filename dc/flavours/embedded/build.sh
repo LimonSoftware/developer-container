@@ -23,6 +23,7 @@ DOCKER_OS_DEVEL_PKGS=" \
 	python3-pexpect \
 	python3-pip \
 	python3-subunit \
+	python3-venv \
 	texinfo \
 	unzip \
 	wget \
